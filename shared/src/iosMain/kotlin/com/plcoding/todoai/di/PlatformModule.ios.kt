@@ -12,6 +12,7 @@ import com.plcoding.todoai.agent.tools.IosAppLauncher
 import org.koin.dsl.module
 
 actual val platformModule = module {
+    single<com.plcoding.todoai.agent.tools.ScreenNavigator> { object : com.plcoding.todoai.agent.tools.ScreenNavigator { override suspend fun navigate(action: String): Boolean = false } }
     single<AppLauncher> { IosAppLauncher() }
     single { createTodoDatabase(todoDatabaseBuilder()) }
     single { iosModelPaths() }

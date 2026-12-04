@@ -13,6 +13,7 @@ import com.plcoding.todoai.agent.tools.AndroidAppLauncher
 import org.koin.dsl.module
 
 actual val platformModule = module {
+    single<com.plcoding.todoai.agent.tools.ScreenNavigator> { com.plcoding.todoai.agent.tools.AndroidScreenNavigator() }
     single<AppLauncher> { AndroidAppLauncher(androidContext()) }
     single { createTodoDatabase(todoDatabaseBuilder(androidContext())) }
     single { androidModelPaths(androidContext()) }

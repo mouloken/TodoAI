@@ -54,7 +54,8 @@ val agentModule = module {
                 CreateTodoTool(todoDataSource),
                 SetTodoDoneTool(todoDataSource),
                 SetTodoDueDateTool(todoDataSource),
-                OpenAppTool(get())
+                OpenAppTool(get()),
+                    com.plcoding.todoai.agent.tools.NavigationTool(get())
             )
         )
     }
