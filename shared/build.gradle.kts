@@ -91,6 +91,7 @@ kotlin {
     
     sourceSets {
         androidMain.dependencies {
+            implementation("androidx.activity:activity-compose:1.10.1")
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
             implementation(libs.koin.android)

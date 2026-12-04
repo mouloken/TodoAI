@@ -123,7 +123,32 @@ fun ChatSheetContent(
             }
         }
 
-        ChatInputBar(
+        val voiceEnabled = androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf(true)
+    }
+
+    val lastAnswer = state.messages.lastOrNull()
+        as? ChatMessageUi.Assistant
+
+    VoiceOutput(
+        text = if (!state.isGenerating) lastAnswer?.text else null,
+        enabled = voiceEnabled.value
+    )
+
+    androidx.compose.material3.TextButton(
+        onClick = {
+            voiceEnabled.value = !voiceEnabled.value
+        }
+    ) {
+        Text(
+            if (voiceEnabled.value)
+                "🔊 Voix activée"
+            else
+                "🔇 Voix désactivée"
+        )
+    }
+
+    ChatInputBar(
             inputState = state.input,
             isEnabled = state.isModelReady,
             canSend = state.canSend,
@@ -271,6 +296,14 @@ private fun ChatInputBar(
             ),
             onKeyboardAction = { onSendClick() },
             modifier = Modifier.weight(1f)
+        )
+        VoiceInputButton(
+            enabled = isEnabled,
+            onResult = { spoken ->
+                inputState.edit {
+                    replace(0, length, spoken)
+                }
+            }
         )
         FilledIconButton(
             onClick = onSendClick,
