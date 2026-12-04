@@ -22,7 +22,10 @@ jobs:
           distribution: zulu
           java-version: '21'
 
-      - name: Install Android SDK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 37
         run: |
           sdkmanager --install "platforms;android-37.0" --channel=3
 
