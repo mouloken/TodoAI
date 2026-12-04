@@ -3,6 +3,7 @@ package com.plcoding.todoai.di
 import com.plcoding.todoai.agent.data.ModelDownloader
 import com.plcoding.todoai.agent.data.ModelManager
 import com.plcoding.todoai.agent.domain.TodoAgent
+import com.plcoding.todoai.agent.tools.OpenAppTool
 import com.plcoding.todoai.agent.tools.CreateTodoTool
 import com.plcoding.todoai.agent.tools.GetTodosTool
 import com.plcoding.todoai.agent.tools.SearchTodosTool
@@ -52,7 +53,8 @@ val agentModule = module {
                 SearchTodosTool(todoDataSource),
                 CreateTodoTool(todoDataSource),
                 SetTodoDoneTool(todoDataSource),
-                SetTodoDueDateTool(todoDataSource)
+                SetTodoDueDateTool(todoDataSource),
+                OpenAppTool(get())
             )
         )
     }

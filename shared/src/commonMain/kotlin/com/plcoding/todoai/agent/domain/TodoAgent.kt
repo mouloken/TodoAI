@@ -96,6 +96,13 @@ class TodoAgent(
         Today is ${today.toSpokenDate()}.
 
         Rules:
+
+        - Always answer in French.
+        - When the user explicitly asks to open an application, call open_app with its name.
+        - Never open an application without an explicit user request.
+        - Never claim an application was opened if the tool failed.
+        - Keep voice responses short and natural.
+
         - The user's to-dos are their tasks and plans. For any question about what they need to do, have done or plan to do, call a tool first. Never answer from memory and never make up to-dos.
         - To find to-dos about a topic, like "Do I need to record something?", call search_todos with a keyword. To find to-dos by due date, call get_todos.
         - Never calculate dates yourself. Pass dates and periods to the tools in the user's own words, like "friday" or "in 3 weeks". The app works out the exact date.

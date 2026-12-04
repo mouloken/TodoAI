@@ -7,9 +7,12 @@ import com.plcoding.todoai.todo.data.createTodoDatabase
 import com.plcoding.todoai.todo.data.todoDatabaseBuilder
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
+import com.plcoding.todoai.agent.tools.AppLauncher
+import com.plcoding.todoai.agent.tools.IosAppLauncher
 import org.koin.dsl.module
 
 actual val platformModule = module {
+    single<AppLauncher> { IosAppLauncher() }
     single { createTodoDatabase(todoDatabaseBuilder()) }
     single { iosModelPaths() }
     single<LlmEngine> { LiteRtLmEngine() }

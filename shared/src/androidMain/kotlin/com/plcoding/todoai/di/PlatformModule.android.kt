@@ -8,9 +8,12 @@ import com.plcoding.todoai.todo.data.todoDatabaseBuilder
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import org.koin.android.ext.koin.androidContext
+import com.plcoding.todoai.agent.tools.AppLauncher
+import com.plcoding.todoai.agent.tools.AndroidAppLauncher
 import org.koin.dsl.module
 
 actual val platformModule = module {
+    single<AppLauncher> { AndroidAppLauncher(androidContext()) }
     single { createTodoDatabase(todoDatabaseBuilder(androidContext())) }
     single { androidModelPaths(androidContext()) }
     single<LlmEngine> { LiteRtLmEngine() }
